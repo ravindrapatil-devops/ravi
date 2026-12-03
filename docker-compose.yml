@@ -1,0 +1,41 @@
+services:
+  frontend:
+    image: nginx
+    ports:
+    - 100:80
+    container_name: frontend
+  backend:
+    build: .
+    stdin_open: true
+    tty: true
+  db:
+    image: postgres
+    environment:
+      POSTGRES_USER:  test
+      POSTGRES_PASSWORD: test123
+      POSTGRES_DB: test
+    container_name: database
+
+
+
+
+  #  laborant@docker-01:~$ cat Dockerfile 
+   #FROM ubuntu
+
+
+   #laborant@docker-01:~$ docker compose up  -d
+#[+] up 24/24
+
+
+# laborant@docker-01:~$ docker ps -a
+# CONTAINER ID   IMAGE              COMMAND                  CREATED          STATUS                      PORTS                                   NAMES
+# f5166e9512d0   postgres           "docker-entrypoint.s…"   41 seconds ago   Exited (1) 39 seconds ago                                           database
+# 41b44fdcc7ac   nginx              "/docker-entrypoint.…"   41 seconds ago   Up 39 seconds               0.0.0.0:100->80/tcp, [::]:100->80/tcp   frontend
+# 8ed0c0cb0a73   laborant-backend   "/bin/bash"              41 seconds ago   Up 39 seconds                                                       laborant-backend-1
+# laborant@docker-01:~$ 
+# laborant@docker-01:~$ docker ps
+# CONTAINER ID   IMAGE              COMMAND                  CREATED          STATUS          PORTS                                   NAMES
+# 1b1671ca8a9b   postgres           "docker-entrypoint.s…"   13 seconds ago   Up 13 seconds   5432/tcp                                database
+# 41b44fdcc7ac   nginx              "/docker-entrypoint.…"   10 minutes ago   Up 10 minutes   0.0.0.0:100->80/tcp, [::]:100->80/tcp   frontend
+# 8ed0c0cb0a73   laborant-backend   "/bin/bash"              10 minutes ago   Up 10 minutes                                           laborant-backend-1
+# laborant@docker-01:~$
